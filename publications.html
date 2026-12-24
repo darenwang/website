@@ -61,23 +61,27 @@
       padding: 0 1rem;
     }
 
-    /* reduced left indent for publication lists */
-    ol.publication-list {
-      margin-left: -1rem;
-    }
     ul.list-unstyled {
       padding-left: 1.6rem;
     }
-    /* highlight section titles */
-    .section-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      background-color: #fff3cd;
-      padding: 0.25rem 0.5rem;
-      margin-top: 2rem;
-      margin-bottom: 0.5rem;
-      border-left: 4px solid #ffc107;
-      border-radius: 2px;
+
+    .publication-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 1rem 0 0;
+      counter-reset: publication;
+    }
+    .publication-list > li {
+      position: relative;
+      padding-left: 2.1em;
+      margin-bottom: 1em;
+      counter-increment: publication;
+    }
+    .publication-list > li::before {
+      content: counter(publication) ".";
+      position: absolute;
+      left: 0;
+      font-variant-numeric: tabular-nums;
     }
   </style>
 </head>
@@ -104,90 +108,172 @@
 
     <!-- Publications Section -->
     <h2>Publications</h2>
-    <p><a href="https://scholar.google.com/citations?user=xUehfqwAAAAJ&hl=en">Google Scholar</a></p>
+    <p><a href="https://scholar.google.com/citations?user=xUehfqwAAAAJ&amp;hl=en">Google Scholar</a></p>
 
-    <!-- Selected Publications -->
-    <h2>Selected Publications</h2>
     <p><em>(* indicates student collaborators)</em></p>
 
-    <!-- Distribution Learning and Generative Models -->
-    <div>
-      <div class="section-title">Distribution Learning and Generative Models</div>
-      <ol class="publication-list pl-3">
-        <li>
-          Peng, Y.*; Yang, S.; Khoo, Y.; <strong>Wang, D.</strong> (2025).<br>
-          <em>Tensor Density Estimator by Convolution‐Deconvolution.</em><br>
-          Preprint: [<a href="https://arxiv.org/pdf/2412.18964">pdf</a>]
-          [<a href="https://github.com/darenwang/TT_Density" class="code-link">Python code</a>]
-        </li>
-        <li>
-          Peng, Y.*; Khoo, Y.; <strong>Wang, D.</strong> (2024).<br>
-          <em>Nonparametric estimation via variance‐reduced sketching.</em><br>
-          Preprint: [<a href="https://arxiv.org/abs/2401.11646">pdf</a>]
-          [<a href="https://github.com/darenwang/variance-reduced-tensor-sketching" class="code-link">Python code</a>]
-        </li>
-        <li>
-          <strong>Wang, D.</strong>; Lu, X.; Rinaldo, A. (2019).<br>
-          <em>DBSCAN: Optimal rates for density based clustering.</em><br>
-          <em>Journal of Machine Learning Research</em>, 20.170:1-50. [<a href="http://jmlr.org/papers/v20/18-470.html">pdf</a>]
-        </li>
-        <li>
-          Ciollaro, M.; Genovese, C.; <strong>Wang, D.</strong> (2016).<br>
-          <em>Nonparametric clustering of functional data using pseudo‐densities.</em><br>
-          <em>Electronic Journal of Statistics</em>, 10.2:2922-2972. [<a href="https://projecteuclid.org/euclid.ejs/1477918853">pdf</a>]
-        </li>
-      </ol>
-    </div>
-
-    <!-- Supervised Learning -->
-    <div>
-      <div class="section-title">Supervised Learning</div>
-      <ol class="publication-list pl-3">
-        <li>
-          Padilla, C.M.M.*; Padilla, O.H.M.; <strong>Wang, D.</strong> (2024).<br>
-          <em>Temporal‐spatial model via Trend Filtering.</em><br>
-          Preprint: [<a href="https://arxiv.org/pdf/2308.16172">pdf</a>]
-        </li>
-        <li>
-          Zhang, Z.; Padilla, C.M.M.*; <strong>Wang, D.</strong>; Padilla, O.H.M. (2024).<br>
-          <em>Dense ReLU neural networks for temporal‐spatial model.</em><br>
-          Preprint: [<a href="https://arxiv.org/pdf/2411.09961">pdf</a>]
-        </li>
-        <li>
-          <strong>Wang, D.</strong>; Zhao, Z.; Yu, Y.; Willett, R. (2022).<br>
-          <em>Functional linear regression with mixed predictors.</em><br>
-          <em>Journal of Machine Learning Research</em>, to appear. [<a href="https://arxiv.org/abs/2012.00460">pdf</a>] [<a href="https://github.com/darenwang/functional_regression" class="code-link">R code</a>]
-        </li>
-      </ol>
-    </div>
-
-    <!-- Change Point Detection -->
-    <div>
-      <div class="section-title">Change Point Detection</div>
-      <ol class="publication-list pl-3">
-        <li>
-          Xu, H.*; <strong>Wang, D.</strong>; Zhao, Z.; Yi, Y. (2024).<br>
-          <em>Change point inference in high‐dimensional regression models under temporal dependence.</em><br>
-          <em>Annals of Statistics</em>, 52.3: 999-1026. [<a href="https://arxiv.org/pdf/2207.12453">pdf</a>] 
-          [<a href="https://cran.r-project.org/web/packages/changepoints/index.html">R package</a>]
-        </li>
-        <li>
-          Padilla, C.M.M.*; Xu, H.; <strong>Wang, D.</strong>; Padilla, O.H.M.; Yu, Y. (2023).<br>
-          <em>Change point detection and inference in multivariable nonparametric models under mixing conditions.</em><br>
-          NeurIPS 2023. [<a href="https://arxiv.org/pdf/2301.11491.pdf">pdf</a>]
-        </li>
-        <li>
-          <strong>Wang, D.</strong>; Yu, Y.; Rinaldo, A. (2021).<br>
-          <em>Optimal change point detection and localization in sparse dynamic networks.</em><br>
-          <em>Annals of Statistics</em>, 49.1:203-232. [<a href="https://arxiv.org/abs/1809.09602">pdf</a>] [<a href="https://cran.r-project.org/web/packages/changepoints/index.html">R package</a>]
-        </li>
-        <li>
-          <strong>Wang, D.</strong>; Yu, Y.; Rinaldo, A. (2020).<br>
-          <em>Univariate mean change point detection: Penalization, CUSUM and optimality.</em><br>
-          <em>Electronic Journal of Statistics</em>, 14.1:1917-1961. [<a href="https://arxiv.org/abs/1810.09498">pdf</a>] [<a href="https://cran.r-project.org/web/packages/changepoints/index.html">R package</a>]
-        </li>
-      </ol>
-    </div>
+    <ol class="publication-list" role="list">
+      <li>
+        Xu, C.*, Xu, H.*, Kumar, S.*, and <strong>Wang, D.</strong> (2026).<br>
+        Optimal Neural Estimation for High-Dimensional Nonparametric Regression under Multisource Covariate Shift.<br>
+        <em>Preprint</em>, <a href="https://arxiv.org/abs/2610.40331">arXiv</a>
+      </li>
+      <li>
+        Luo, X., Xu, C.*, Xu, H.*, Madrid Padilla, C. M.*, and <strong>Wang, D.</strong> (2026).<br>
+        Optimal detection of general moment changes: Simultaneous mean and covariance change detection and beyond.<br>
+        <em>Preprint</em>, <a href="https://arxiv.org/abs/2609.36594">arXiv</a>
+      </li>
+      <li>
+        Xu, H.*, Madrid Padilla, C. M.*, Madrid Padilla, O. H., and <strong>Wang, D.</strong> (2026).<br>
+        Multivariate Poisson intensity estimation via low-rank tensor decomposition.<br>
+        <em>Journal of the American Statistical Association</em>, <a href="https://arxiv.org/abs/2504.15879">arXiv</a>
+      </li>
+      <li>
+        Madrid Padilla, C. M.*, Zhang, Z., Luo, X., <strong>Wang, D.</strong>, and Madrid Padilla, O. H. (2026).<br>
+        Dense ReLU Neural Networks for Temporal-Spatial Modeling.<br>
+        <em>IEEE Transactions on Information Theory</em>, <a href="https://arxiv.org/abs/2411.09961">arXiv</a>
+      </li>
+      <li>
+        Peng, Y.*, Yang, S., Khoo, Y., and <strong>Wang, D.</strong> (2026).<br>
+        Tensor density estimator by convolution-deconvolution.<br>
+        <em>Applied and Computational Harmonic Analysis</em>, <a href="https://arxiv.org/abs/2412.18964">arXiv</a> [<a href="https://github.com/darenwang/TT_Density" class="code-link">Python code</a>]
+      </li>
+      <li>
+        Kumar, S.*, Luo, X., Xu, H.*, Madrid Padilla, C. M.*, Madrid Padilla, O. H., and <strong>Wang, D.</strong> (2025).<br>
+        Optimal Bias-variance Tradeoff in Matrix and Tensor Estimation.<br>
+        <em>Preprint</em>, <a href="https://arxiv.org/abs/2509.17382">arXiv</a>
+      </li>
+      <li>
+        Kumar, S.*, Xu, H.*, Cho, H., and <strong>Wang, D.</strong> (2025).<br>
+        Estimation and Inference of Change Points in Functional Regression Time Series.<br>
+        <em>Statistica Sinica</em>, <a href="https://arxiv.org/abs/2405.05459">arXiv</a>
+      </li>
+      <li>
+        Peng, Y.*, Khoo, Y., and <strong>Wang, D.</strong> (2024).<br>
+        Multivariate Density Estimation via Variance-Reduced Sketching.<br>
+        <em>Preprint</em>, <a href="https://arxiv.org/abs/2401.11646">arXiv</a> [<a href="https://github.com/darenwang/variance-reduced-tensor-sketching" class="code-link">Python code</a>]
+      </li>
+      <li>
+        Xu, H.*, <strong>Wang, D.</strong>, Zhao, Z., and Yu, Y. (2024).<br>
+        Change-point inference in high-dimensional regression models under temporal dependence.<br>
+        <em>The Annals of Statistics</em>, <a href="https://arxiv.org/abs/2207.12453">arXiv</a> [<a href="https://cran.r-project.org/web/packages/changepoints/index.html">R package</a>]
+      </li>
+      <li>
+        Yu, Y., Madrid Padilla, O. H., <strong>Wang, D.</strong>, and Rinaldo, A. (2024).<br>
+        Network Online Change Point Localization.<br>
+        <em>SIAM Journal on Mathematics of Data Science</em>, <a href="https://arxiv.org/abs/2101.05477">arXiv</a>
+      </li>
+      <li>
+        Madrid Padilla, C. M.*, Madrid Padilla, O. H., and <strong>Wang, D.</strong> (2023).<br>
+        Spatio-temporal model via Locally Adaptive Regression Splines.<br>
+        <em>Preprint</em>, <a href="https://arxiv.org/abs/2308.16172">arXiv</a>
+      </li>
+      <li>
+        Madrid Padilla, C. M.*, Xu, H.*, <strong>Wang, D.</strong>, Madrid Padilla, O. H., and Yu, Y. (2023).<br>
+        Change point detection and inference in multivariate non-parametric models under mixing conditions.<br>
+        <em>NeurIPS</em>, <a href="https://arxiv.org/abs/2301.11491">arXiv</a>
+      </li>
+      <li>
+        Li, W.*, <strong>Wang, D.</strong>, and Rinaldo, A. (2023).<br>
+        Divide and Conquer Dynamic Programming: An Almost Linear Time Change Point Detection Methodology in High Dimensions.<br>
+        <em>ICML</em>, <a href="https://arxiv.org/abs/2301.10942">arXiv</a>
+      </li>
+      <li>
+        Yu, Y., Madrid Padilla, O. H., <strong>Wang, D.</strong>, and Rinaldo, A. (2023).<br>
+        A note on online change point detection.<br>
+        <em>Sequential Analysis</em>, <a href="https://arxiv.org/abs/2006.03283">arXiv</a>
+      </li>
+      <li>
+        <strong>Wang, D.</strong>, Yu, Y., and Willett, R. (2023).<br>
+        Detecting Abrupt Changes in High-Dimensional Self-Exciting Poisson Processes.<br>
+        <em>Statistica Sinica</em>, <a href="https://arxiv.org/abs/2006.03572">arXiv</a>
+      </li>
+      <li>
+        Zhao, Z., Luo, X., Liu, Z., and <strong>Wang, D.</strong> (2022).<br>
+        Optimal Change-point Testing for High-dimensional Linear Models with Temporal Dependence.<br>
+        <em>Preprint</em>, <a href="https://arxiv.org/abs/2205.03880">arXiv</a>
+      </li>
+      <li>
+        Madrid Padilla, C. M.*, <strong>Wang, D.</strong>, Zhao, Z., and Yu, Y. (2022).<br>
+        Change-point Detection for Sparse and Dense Functional Data in General Dimensions.<br>
+        <em>NeurIPS</em>, <a href="https://arxiv.org/abs/2205.09252">arXiv</a>
+      </li>
+      <li>
+        Li, W.*, Rinaldo, A., and <strong>Wang, D.</strong> (2022).<br>
+        Detecting Abrupt Changes in Sequential Pairwise Comparison Data.<br>
+        <em>NeurIPS</em>, <a href="https://arxiv.org/abs/2205.12431">arXiv</a>
+      </li>
+      <li>
+        <strong>Wang, D.</strong>, Zhao, Z., Yu, Y., and Willett, R. (2022).<br>
+        Functional Linear Regression with Mixed Predictors.<br>
+        <em>Journal of Machine Learning Research</em>, <a href="https://arxiv.org/abs/2012.00460">arXiv</a> [<a href="https://github.com/darenwang/functional_regression" class="code-link">R code</a>]
+      </li>
+      <li>
+        Madrid Padilla, O. H., Yu, Y., <strong>Wang, D.</strong>, and Rinaldo, A. (2022).<br>
+        Optimal nonparametric multivariate change point detection and localization.<br>
+        <em>IEEE Transactions on Information Theory</em>, <a href="https://arxiv.org/abs/1910.13289">arXiv</a>
+      </li>
+      <li>
+        Rinaldo, A., <strong>Wang, D.</strong>, Wen, Q.*, Willett, R., and Yu, Y. (2021).<br>
+        Localizing changes in high-dimensional regression models.<br>
+        <em>AISTATS</em>, <a href="https://arxiv.org/abs/2010.10410">arXiv</a>
+      </li>
+      <li>
+        <strong>Wang, D.</strong>, Zhao, Z., Lin, K. Z., and Willett, R. (2021).<br>
+        Statistically and Computationally Efficient Change Point Localization in Regression Settings.<br>
+        <em>Journal of Machine Learning Research</em>, <a href="https://arxiv.org/abs/1906.11364">arXiv</a>
+      </li>
+      <li>
+        <strong>Wang, D.</strong>, Yu, Y., and Rinaldo, A. (2021).<br>
+        Optimal covariance change point localization in high dimensions.<br>
+        <em>Bernoulli</em>, <a href="https://arxiv.org/abs/1712.09912">arXiv</a>
+      </li>
+      <li>
+        <strong>Wang, D.</strong>, Yu, Y., and Rinaldo, A. (2021).<br>
+        Optimal change point detection and localization in sparse dynamic networks.<br>
+        <em>The Annals of Statistics</em>, <a href="https://arxiv.org/abs/1809.09602">arXiv</a> [<a href="https://cran.r-project.org/web/packages/changepoints/index.html">R package</a>]
+      </li>
+      <li>
+        Madrid Padilla, O. H., Yu, Y., <strong>Wang, D.</strong>, and Rinaldo, A. (2021).<br>
+        Optimal nonparametric change point analysis.<br>
+        <em>Electronic Journal of Statistics</em>, <a href="https://arxiv.org/abs/1905.10019">arXiv</a>
+      </li>
+      <li>
+        <strong>Wang, D.</strong>, Zhao, Z., Willett, R., and Yau, C. Y. (2020).<br>
+        Functional Autoregressive Processes in Reproducing Kernel Hilbert Spaces.<br>
+        <em>Preprint</em>, <a href="https://arxiv.org/abs/2011.13993">arXiv</a>
+      </li>
+      <li>
+        <strong>Wang, D.</strong>, Yu, Y., and Rinaldo, A. (2020).<br>
+        Univariate mean change point detection: Penalization, CUSUM and optimality.<br>
+        <em>Electronic Journal of Statistics</em>, <a href="https://arxiv.org/abs/1810.09498">arXiv</a> [<a href="https://cran.r-project.org/web/packages/changepoints/index.html">R package</a>]
+      </li>
+      <li>
+        <strong>Wang, D.</strong>, Yu, Y., Rinaldo, A., and Willett, R. (2019).<br>
+        Localizing Changes in High-Dimensional Vector Autoregressive Processes.<br>
+        <em>Preprint</em>, <a href="https://arxiv.org/abs/1909.06359">arXiv</a>
+      </li>
+      <li>
+        <strong>Wang, D.</strong>, Lu, X., and Rinaldo, A. (2019).<br>
+        DBSCAN: Optimal Rates For Density-Based Cluster Estimation.<br>
+        <em>Journal of Machine Learning Research</em>, <a href="https://arxiv.org/abs/1706.03113">arXiv</a>
+      </li>
+      <li>
+        Perrotti, L., Walkington, N. J., and <strong>Wang, D.</strong> (2017).<br>
+        Numerical approximation of viscoelastic fluids.<br>
+        <em>ESAIM: Mathematical Modelling and Numerical Analysis</em>
+      </li>
+      <li>
+        Ciollaro, M., Genovese, C. R., and <strong>Wang, D.</strong> (2016).<br>
+        Nonparametric clustering of functional data using pseudo-densities.<br>
+        <em>Electronic Journal of Statistics</em>, <a href="https://arxiv.org/abs/1601.07872">arXiv</a>
+      </li>
+      <li>
+        Chen, Y.-C., <strong>Wang, D.</strong>, Rinaldo, A., and Wasserman, L. (2015).<br>
+        Statistical Analysis of Persistence Intensity Functions.<br>
+        <em>Preprint</em>, <a href="https://arxiv.org/abs/1510.02502">arXiv</a>
+      </li>
+    </ol>
 
   </div>
 
