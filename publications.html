@@ -283,8 +283,11 @@
   </div>
 
   <footer style="text-align:center; padding:1rem 0; border-top:1px solid #e5e5e5;">
-    © 2025 Daren Wang
+    &copy; <span id="copyright-year">2026</span> Daren Wang
   </footer>
+  <script>
+    document.getElementById('copyright-year').textContent = new Date().getFullYear();
+  </script>
 
   <!-- (Optional) Bootstrap JS -->
   <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>

@@ -130,9 +130,11 @@
   
   </div>
 
-</body>
-
-<footer style="text-align:center; padding:1rem 0; border-top:1px solid #e5e5e5;">
-    © 2025 Daren Wang
+  <footer style="text-align:center; padding:1rem 0; border-top:1px solid #e5e5e5;">
+    &copy; <span id="copyright-year">2026</span> Daren Wang
   </footer>
+  <script>
+    document.getElementById('copyright-year').textContent = new Date().getFullYear();
+  </script>
+</body>
 </html>
